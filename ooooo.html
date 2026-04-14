@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>ADMIN PANEL</title>
+
+<style>
+body{
+  margin:0;
+  font-family:Arial;
+  background:#0a0a0a;
+  color:#fff;
+}
+
+/* LOGIN BOX */
+#loginBox{
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+
+.box{
+  background:#111;
+  padding:30px;
+  border-radius:15px;
+  text-align:center;
+  width:280px;
+}
+
+input{
+  width:90%;
+  padding:10px;
+  margin:8px 0;
+  border:none;
+  outline:none;
+}
+
+button{
+  padding:10px 15px;
+  background:red;
+  color:white;
+  border:none;
+  cursor:pointer;
+  margin-top:10px;
+}
+
+/* ADMIN */
+#admin{
+  display:none;
+  padding:20px;
+}
+
+.card{
+  background:#111;
+  padding:10px;
+  margin:10px 0;
+  border-radius:10px;
+}
+
+.title{
+  color:red;
+  text-align:center;
+}
+
+.small-btn{
+  background:#222;
+  margin-left:10px;
+}
+</style>
+
+</head>
+
+<body>
+
+<!-- LOGIN -->
+<div id="loginBox">
+  <div class="box">
+    <h2 style="color:red;">ADMIN LOGIN</h2>
+
+    <input type="text" id="user" placeholder="Username">
+    <input type="password" id="pass" placeholder="Password">
+
+    <button onclick="login()">Login</button>
+  </div>
+</div>
+
+<!-- ADMIN PANEL -->
+<div id="admin">
+
+  <h2 class="title">REDCORE ADMIN PANEL</h2>
+
+  <h3>Add Service</h3>
+  <input type="text" id="serviceInput" placeholder="Service name">
+  <button onclick="addService()">Add</button>
+
+  <h3>Services List</h3>
+  <div id="list"></div>
+
+</div>
+
+<script>
+
+// LOGIN
+function login(){
+  var u = document.getElementById("user").value;
+  var p = document.getElementById("pass").value;
+
+  if(u == "admin" && p == "1234"){
+    document.getElementById("loginBox").style.display = "none";
+    document.getElementById("admin").style.display = "block";
+    loadServices();
+  }else{
+    alert("Login yoki parol noto‘g‘ri!");
+  }
+}
+
+// ADD SERVICE
+function addService(){
+  var val = document.getElementById("serviceInput").value;
+  if(val == "") return;
+
+  var data = localStorage.getItem("services");
+  var arr = data ? JSON.parse(data) : [];
+
+  arr.push(val);
+  localStorage.setItem("services", JSON.stringify(arr));
+
+  document.getElementById("serviceInput").value = "";
+  loadServices();
+}
+
+// LOAD SERVICES
+function loadServices(){
+  var data = localStorage.getItem("services");
+  var arr = data ? JSON.parse(data) : [];
+
+  var html = "";
+
+  for(var i=0;i<arr.length;i++){
+    html += "<div class='card'>" + arr[i] +
+    " <button class='small-btn' onclick='del(" + i + ")'>X</button></div>";
+  }
+
+  document.getElementById("list").innerHTML = html;
+}
+
+// DELETE SERVICE
+function del(i){
+  var data = localStorage.getItem("services");
+  var arr = JSON.parse(data);
+
+  arr.splice(i,1);
+
+  localStorage.setItem("services", JSON.stringify(arr));
+  loadServices();
+}
+
+</script>
+
+</body>
+</html>
